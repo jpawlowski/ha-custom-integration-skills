@@ -1,15 +1,9 @@
 ---
 name: haci-marketplace
 description: >-
-  Publish a Home Assistant custom integration through the Marketplace and HACS, and keep it listed — repository
-  preconditions, hacs.json, release assets, brand images, the catalog's CI gates, the hacs/default pull request, My
-  links, how a release reaches users, and renaming, archiving or removing a listing. Use when asked to "publish the
-  integration", "get it into HACS", "submit to the Marketplace", "add it to the default repositories", "why doesn't
-  the update show up", "keep files across updates", "rename or archive the repository", or when editing hacs.json,
-  brand/ or the README's Marketplace view. SYMPTOMS — load this if you are about to: open the hacs/default pull
-  request yourself; add an `ignore` to the HACS action to make it pass; delete a repository that is in the catalog;
-  delete an old release; write user data into the integration folder; remove `zip_release`; ship Home Assistant's own
-  logo as the brand icon; or raise `homeassistant` in hacs.json without naming the new minimum in the changelog.
+  Publish a Home Assistant custom integration through the Marketplace and HACS and keep it listed: hacs.json, release
+  assets, brand images, catalog CI, the hacs/default pull request, renaming or archiving. Use when asked to "publish
+  the integration", "get it into HACS", "why doesn't the update show up", or when editing hacs.json or brand/.
 ---
 
 # Publish through the Marketplace

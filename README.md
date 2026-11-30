@@ -56,8 +56,8 @@ without the skill. Copy it at the tag you pin, and copy it again when the pin mo
 | VS Code     | `chat.plugins.marketplaces`: `["jpawlowski/ha-custom-integration-skills"]` | the Extensions view, per profile or workspace                                                   |
 | Codex       | `codex plugin marketplace add jpawlowski/ha-custom-integration-skills`     | the plugin browser                                                                              |
 
-A repository can register the marketplace and enable plugins for everyone who works in it, pinned to a release tag:
-`extraKnownMarketplaces` and `enabledPlugins` in `.claude/settings.json` and `.github/copilot/settings.json`, and
+A repository can register the marketplace and enable plugins for everyone who works in it, pinned to a release tag —
+`v1` for every 1.x release, or `vX.Y.Z` for exactly one: `extraKnownMarketplaces` and `enabledPlugins` in `.claude/settings.json` and `.github/copilot/settings.json`, and
 `[plugins."<plugin>@ha-custom-integration-skills"]` in `.codex/config.toml`.
 
 ### OpenCode
@@ -69,23 +69,25 @@ release tag the other agents use (catalogs ship from the first release after `v0
 ```json
 {
   "skills": [
-    "https://raw.githubusercontent.com/jpawlowski/ha-custom-integration-skills/vX.Y.Z/plugins/haci-plan/skills/",
-    "https://raw.githubusercontent.com/jpawlowski/ha-custom-integration-skills/vX.Y.Z/plugins/haci-quality/skills/",
-    "https://raw.githubusercontent.com/jpawlowski/ha-custom-integration-skills/vX.Y.Z/plugins/haci-review/skills/"
+    "https://raw.githubusercontent.com/jpawlowski/ha-custom-integration-skills/v1/plugins/haci-plan/skills/",
+    "https://raw.githubusercontent.com/jpawlowski/ha-custom-integration-skills/v1/plugins/haci-quality/skills/",
+    "https://raw.githubusercontent.com/jpawlowski/ha-custom-integration-skills/v1/plugins/haci-review/skills/"
   ]
 }
 ```
 
-OpenCode downloads every file of each skill, `references/` included, and caches them per URL, so moving the tag
-fetches the new release. It fetches each catalog again when it starts and leaves a skill out while the catalog cannot
-be reached. Turning a plugin off is removing its line. `script/opencode-index` writes the catalogs and `script/check`
+OpenCode downloads every file of each skill, `references/` included, and caches them. It fetches each catalog again
+when it starts, and a skill whose files changed carries a new `version` there, so a release under the same `v1` reaches
+it as well as a new tag in the URL does. It leaves a skill out while the catalog cannot be reached. Turning a plugin off is removing its line. `script/opencode-index` writes the catalogs and `script/check`
 fails when one is out of date.
 
 In Claude Code a plugin skill is invoked with its plugin's name in front: `/haci-plan:haci-grill`.
 
 ## Versions
 
-All plugins share one version and are released together under a `vX.Y.Z` tag.
+All plugins share one version and are released together under a `vX.Y.Z` tag. From 1.0.0 on, the major tag — `v1` —
+moves with every release, so a pin on it gets every release that does not break a project, and a breaking one is
+`v2`. Before 1.0.0 every minor release could break, so `v0` never moved.
 
 ## License
 

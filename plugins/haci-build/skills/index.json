@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "haci-config-flow",
-      "version": "8a68d3719f52d893",
+      "version": "9c8e1529ff0e2fb8",
       "files": [
         "SKILL.md",
         "references/discovery-matchers.md",
@@ -15,7 +15,7 @@
     },
     {
       "name": "haci-coordinator-debug",
-      "version": "5ff88ba04384cd7d",
+      "version": "c72dfd7972d32e93",
       "files": [
         "SKILL.md",
         "references/async-rules.md",
@@ -25,7 +25,7 @@
     },
     {
       "name": "haci-entity-platform",
-      "version": "dccecdcd964c589b",
+      "version": "e4c98cd82b6dbb2c",
       "files": [
         "SKILL.md",
         "references/climate-and-appliances.md",
@@ -38,7 +38,7 @@
     },
     {
       "name": "haci-service-action",
-      "version": "0b52da37dd0b0097",
+      "version": "2a2abfacd82c64fd",
       "files": [
         "SKILL.md",
         "references/rules.md",
@@ -48,7 +48,7 @@
     },
     {
       "name": "haci-translations",
-      "version": "de017c7de30f6d92",
+      "version": "6101f477b65db55b",
       "files": [
         "SKILL.md",
         "references/rules.md"
@@ -56,7 +56,7 @@
     },
     {
       "name": "haci-user-experience",
-      "version": "47918e1ba519455c",
+      "version": "4dd8e1b4d80cc077",
       "files": [
         "SKILL.md",
         "references/patterns.md"

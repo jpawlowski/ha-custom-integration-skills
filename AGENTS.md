@@ -32,12 +32,25 @@ after cloning), which also refuses a dirty worktree and any ref other than the c
   several kinds), which projects copy into their path-scoped instructions. It holds
   rules only, no procedure; its frontmatter is a `name` and a `description` and nothing else, and it has no relative
   link, because it is read outside the plugin. `script/check` enforces the format.
+- **A description is at most 450 characters** — what the skill covers, the phrases that should load it, and the one
+  mistake it most prevents. Claude Code lists every skill's description within a budget of about 1% of the context
+  window and drops the descriptions of the least-used skills first. A skill only the developer invokes is exempt.
 - Never name anything so it suggests an official Home Assistant or HACS project.
 
 ## Releases
 
-One version for every plugin, in both manifests of each, bumped together; the tag is `vX.Y.Z`. Projects pin a tag, so a
-release that changes what a skill expects from a project — a new `AGENTS.md` entry it reads — says so in its notes.
+`main` is what is released; `develop` is where work lands. Pull requests target `develop` (`gh pr create --base
+develop`) and are squash-merged; `main` takes only the pull request from `develop`, merged with a merge commit, so
+`main` never needs merging back into `develop`. A marketplace entry without a ref installs `main`, and from 1.0.0 on
+the major tag moves; `v0` never did, since every 0.x release could break.
+
+One version for every plugin, in both manifests of each, bumped together; the tag is `vX.Y.Z`, and the major tag `vX`
+moves with every release, so a project that pins `v1` gets every 1.x release. A release that changes what a skill
+expects from a project — a new `AGENTS.md` entry it reads — says so in its notes, and one that would break a project
+pinning `vX` is a new major version.
+
+`script/release prepare X.Y.Z` commits the version bump on `develop`; after the merge into `main`, `script/release tag`
+tags it and moves the major tag.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/); never commit or push without an explicit
 request.

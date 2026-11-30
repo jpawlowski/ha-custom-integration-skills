@@ -18,6 +18,7 @@ CLAUDE_MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 CODEX_MARKETPLACE = ROOT / ".agents" / "plugins" / "marketplace.json"
 AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 NAME = re.compile(r"^haci-[a-z0-9]+(-[a-z0-9]+)*$")
+LISTED_DESCRIPTION = 450
 FOREIGN_SKILL = re.compile(r"`((?:ha|blueprint)-[a-z]+(?:-[a-z]+)*)`")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 
@@ -114,6 +115,9 @@ def check_plugin(directory: Path, seen_skills: dict[str, str]) -> None:
         if not description or len(description) > 1024:
             fail(f"{rel}: description must be 1-1024 characters, is {len(description)}")
         claude_blocked = fields.get("disable-model-invocation") == "true"
+        if not claude_blocked and len(description) > LISTED_DESCRIPTION:
+            fail(f"{rel}: description is {len(description)} characters; a skill the model may load keeps it at most "
+                 f"{LISTED_DESCRIPTION}, or the skill listing drops descriptions")
         codex_blocked = implicit_invocation(skill.parent / "agents" / "openai.yaml") is False
         if claude_blocked and not codex_blocked:
             fail(f"{rel}: invoke-only for Claude Code, but Codex may still load it — add agents/openai.yaml with "

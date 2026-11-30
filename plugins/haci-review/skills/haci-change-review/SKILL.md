@@ -1,14 +1,9 @@
 ---
 name: haci-change-review
 description: >-
-  Review a branch's commits before they are pushed and before its pull request leaves draft — simplify, run the gates
-  again, then have a context that did not write it review it, and on risk a second model of another family. Use when
-  asked to "review my changes", "review this before I commit", "check the diff", "is this ready to merge", "get a second
-  opinion", "run /simplify", before a push, or before `gh pr ready`. Covers the step order and why, what the fresh
-  reviewer gets, critical files, turning findings into one fix, the second review, and reporting what ran. SYMPTOMS —
-  load this if you are about to: review a change in the session that wrote it; hand the reviewer your reasoning or the
-  pull request description; start the review before the tests ran on the simplified code; or record an agent's review as
-  human review.
+  Review a branch's commits before a push or `gh pr ready`: simplify, rerun the gates, review in a fresh context, and
+  on risk a second model family. Use when asked to "review my changes", "check the diff", "is this ready to merge",
+  "get a second opinion", "run /simplify", or before reviewing a change in the session that wrote it.
 ---
 
 # Review a change before it lands

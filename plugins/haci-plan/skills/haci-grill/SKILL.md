@@ -1,15 +1,9 @@
 ---
 name: haci-grill
 description: >-
-  Interview the developer until the requirements of a change are actually settled, before any code is written. Use when
-  asked to "grill me", "roast me", "interview me", "ask me what you need to know", "I want to build an integration for
-  <device>", "let's add <feature>", "challenge my idea", or whenever a request names a goal but none of the decisions
-  underneath it. Covers when to run the interview, the one-question-at-a-time loop, the Home Assistant decisions that
-  must be closed before code, the tone switch between direct and roast, when to stop, and the brief that hands off to
-  the other skills. SYMPTOMS — load this if you are about to: start implementing from a one-line feature request; send a
-  wall of numbered questions; ask something the repository already answers; ask in Home Assistant vocabulary the
-  developer has no reason to know; accept "like the example one" as a requirement; agree with a design you can already
-  see a problem with; or keep the brief in your head until the end.
+  Interview the developer one question at a time until a change's requirements are settled, before any code is
+  written. Use when asked to "grill me", "interview me", "I want to build an integration for <device>", "let's add
+  <feature>", "challenge my idea", or before implementing from a one-line request whose decisions nobody has made.
 ---
 
 # Grill the developer before writing code

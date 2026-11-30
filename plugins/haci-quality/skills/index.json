@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "haci-breaking-changes",
-      "version": "1312ca90d4ee1849",
+      "version": "5239ba781f4337a1",
       "files": [
         "SKILL.md",
         "references/recipes.md",
@@ -11,7 +11,7 @@
     },
     {
       "name": "haci-modern-apis",
-      "version": "1a9e3681eb4c8797",
+      "version": "49129715f214052d",
       "files": [
         "SKILL.md",
         "references/deprecations.md",
@@ -20,7 +20,7 @@
     },
     {
       "name": "haci-quality-review",
-      "version": "c5a43ea0179e2136",
+      "version": "39f919254358afcc",
       "files": [
         "SKILL.md",
         "references/core-lint-checks.md",
@@ -29,7 +29,7 @@
     },
     {
       "name": "haci-testing",
-      "version": "d7a8485ddf56734f",
+      "version": "151bc0c8121863de",
       "files": [
         "SKILL.md",
         "references/recipes.md",

@@ -1,16 +1,10 @@
 ---
 name: haci-modern-apis
 description: >-
-  Verify that the Home Assistant APIs a custom integration uses are current, and replace deprecated ones. Use when a
-  DeprecationWarning, "Detected that custom integration", or "will be removed in HA Core X.Y" appears in logs or
-  tests, when asked to "modernize", "update to the latest HA version", "fix deprecations", "is this still the right
-  API", or before copying a pattern from an older integration or model memory. Covers checking the
-  installed Home Assistant source instead of guessing, what counts as verified, device registry single ownership,
-  runtime_data, config flow helpers, entity metadata, async I/O, and "do not use → use instead" tables with
-  removal versions. SYMPTOMS — load this if you are about to: write `hass.data[DOMAIN]` instead of `runtime_data`;
-  call the unscoped `async_get_device()`; use `FlowResult`, `DEVICE_CLASS_*`, or `async_timeout`; create your own
-  aiohttp session; add a warning filter to make a deprecation go away; or adopt an undocumented API or config key on
-  an issue's say-so.
+  Verify that the Home Assistant APIs a custom integration uses are current and replace deprecated ones, checked
+  against the installed source. Use on a DeprecationWarning or "will be removed in HA Core X.Y", when asked to
+  "modernize" or "fix deprecations", or before copying a pattern from an older integration or memory, such as
+  `hass.data[DOMAIN]`.
 ---
 
 # Keep the integration on current Home Assistant APIs
