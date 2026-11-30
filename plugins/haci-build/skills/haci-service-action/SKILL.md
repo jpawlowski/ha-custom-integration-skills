@@ -1,15 +1,10 @@
 ---
 name: haci-service-action
 description: >-
-  Add, change, or remove a Home Assistant service action (also called a "service" or "action") in a custom
-  integration. Use when asked to "add a service", "add an action", "expose X as a service call", "add a service
-  that returns data", "make this callable from an automation", "add a trigger", "add a condition", or when editing
-  services.yaml, the module that registers actions, service schemas, response data, or a trigger.py / condition.py
-  platform. Covers the services.yaml contract, probatio schemas, selectors, entity/device targeting, response data,
-  translated errors, triggers and conditions, and the Bronze rule that actions register in async_setup(). SYMPTOMS
-  — load this if you are about to: register an action in `async_setup_entry()`; add a `services.yaml` field without a
-  selector; add an `entity_id` field where `target:` belongs; raise a plain English `HomeAssistantError`; swallow an
-  action failure into a log line; or add a `device_trigger.py`, `device_condition.py` or `device_action.py`.
+  Add, change or remove a service action, trigger or condition in a Home Assistant custom integration: services.yaml,
+  schemas, selectors, targets, response data, translated errors. Use when asked to "add a service", "add an action",
+  "add a trigger", "add a condition", or before registering an action in `async_setup_entry()` or adding a
+  `device_trigger.py`.
 ---
 
 # Add or change a service action

@@ -1,15 +1,10 @@
 ---
 name: haci-quality-review
 description: >-
-  Perform a structured quality review of a Home Assistant custom integration, either as a full audit or scoped to a
-  diff. Use when asked to "review the integration", "audit the code", "check quality scale", "are we bronze/silver/
-  gold", "is this ready to release", "what's missing before publishing", or before a release. The review of a change
-  before it lands is haci-change-review, from the haci-review plugin. Covers running the automated gates first, then
-  auditing architecture, the Integration Quality Scale rules, the checks Core lints and a custom integration cannot,
-  error handling, security, performance, user experience, and documentation — and reporting findings ranked by
-  severity with concrete fixes. SYMPTOMS — load this if you are about to: report a review that only restates linter
-  output; claim real-device testing that did not happen; give a finding without a file path and a fix; or judge
-  quality without running hassfest and the test suite first.
+  Run a structured quality review of a Home Assistant custom integration, as a full audit or scoped to a diff, against
+  the Integration Quality Scale. Use when asked to "review the integration", "audit the code", "check quality scale",
+  "are we silver/gold", "is this ready to release", or before a release. A change before it lands is
+  haci-change-review.
 ---
 
 # Review the integration

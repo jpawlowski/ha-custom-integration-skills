@@ -1,16 +1,9 @@
 ---
 name: haci-user-experience
 description: >-
-  Design what users of a Home Assistant custom integration see and work with — states to show and trigger on,
-  attributes for dashboards and automations, icons that follow the state, help inside the UI, options that stay
-  navigable, actions shaped for automations, and dashboard helpers. Use when asked to "make it user-friendly",
-  "improve the UX", "make it work well on dashboards", "make it easy to automate", "explain the options in the UI",
-  "too many options", "add descriptions to the entities", "dynamic icons", or when deciding which entities,
-  attributes or actions to offer. Covers reading, operating and automating, each option and its cost, and workarounds
-  for missing slots. SYMPTOMS — load this if you are about to: put a value someone triggers on into an attribute;
-  leave an enum state untranslated; add an option without saying what it does; chain options flow steps without a
-  menu; return action data in an ad-hoc shape; let a library exception escape an action; or overwrite files the user
-  may have edited.
+  Design what users of a Home Assistant custom integration see: states, attributes, icons, help text, options, actions
+  shaped for automations. Use when asked to "make it user-friendly", "improve the UX", "make it easy to automate",
+  "too many options", "dynamic icons", or when deciding which entities, attributes or actions to offer.
 ---
 
 # Design the user experience

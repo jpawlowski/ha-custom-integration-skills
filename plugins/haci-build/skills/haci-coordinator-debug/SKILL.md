@@ -1,15 +1,10 @@
 ---
 name: haci-coordinator-debug
 description: >-
-  Diagnose and fix runtime problems in a Home Assistant custom integration — entities showing "unavailable" or
-  "unknown", stale data, the integration failing to set up, "Config entry not ready", repeated reauth prompts,
-  coordinator update failures, timeouts, or blocking-call warnings. Use when asked to "debug", "why is my sensor
-  unavailable", "the integration won't load", "data isn't updating", "check the logs", "restart Home Assistant", or
-  when investigating the coordinator, the API client or the setup path. Covers reading the log, querying a running
-  instance, why `.storage/` is not live state, and the coordinator failure contract. SYMPTOMS — load this if you are
-  about to: invent your own `hass`/`pytest` command where the project has one; read or write `.storage/` while Home
-  Assistant is running; ask the developer to read a state from the UI when the API can answer; return None from
-  `_async_update_data` to signal failure; or catch Exception broadly in the coordinator.
+  Diagnose runtime problems in a Home Assistant custom integration: entities "unavailable", stale data, setup failing,
+  "Config entry not ready", reauth loops, timeouts, blocking calls. Use when asked to "debug", "check the logs",
+  "restart Home Assistant", "why is my sensor unavailable", or before reading `.storage/` while Home Assistant runs or
+  returning None from `_async_update_data`.
 ---
 
 # Debug the running integration
