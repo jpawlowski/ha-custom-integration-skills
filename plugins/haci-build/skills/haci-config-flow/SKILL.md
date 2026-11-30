@@ -1,15 +1,10 @@
 ---
 name: haci-config-flow
 description: >-
-  Work on the config flow of a Home Assistant custom integration — the setup UI, options flow, reauthentication,
-  reconfigure, discovery (zeroconf, dhcp, ssdp, bluetooth, usb, mqtt, homekit), subentries, unique IDs, config entry
-  version migration, and the manifest that declares discovery. Use when asked to "add a config option", "add a
-  setting", "ask the user for X during setup", "add an options flow", "support reauth", "add discovery", "make the
-  host configurable", "migrate the config entry", or when editing the config flow, its schemas and validators,
-  `manifest.json`, or its discovery matchers. Covers reserved step names, acceptable unique IDs, abort reasons,
-  validation, and the migration contract. SYMPTOMS — load this if you are about to: use a host or IP as the unique ID;
-  create a config entry without validating the connection; store a credential in `entry.options`; read
-  `entry.data[key]` for a key old entries will not have; or change entry data without bumping VERSION/MINOR_VERSION.
+  Work on the config flow of a Home Assistant custom integration: setup, options, reauth, reconfigure, discovery,
+  subentries, unique IDs, config entry migration and the manifest. Use when asked to "add a config option", "support
+  reauth", "add discovery", "migrate the config entry", or before using a host or IP as a unique ID or changing entry
+  data without a VERSION bump.
 ---
 
 # Work on the config flow

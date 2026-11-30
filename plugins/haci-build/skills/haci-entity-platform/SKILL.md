@@ -1,15 +1,10 @@
 ---
 name: haci-entity-platform
 description: >-
-  Add or change a Home Assistant entity platform or an individual entity in a custom integration — sensor,
-  binary_sensor, switch, button, number, select, fan, climate, cover, light, lock, and friends. Use when asked to
-  "add a sensor", "add a new entity", "add a platform", "expose <value> as an entity", "add an entity to the
-  device", "make this entity diagnostic", or when changing EntityDescription metadata, device classes, state
-  classes, entity categories, or availability. Covers where a platform lives, the coordinator-backed entity
-  contract, unique IDs, device grouping, events, and the translation and validation steps that must follow.
-  SYMPTOMS — load this if you are about to: hardcode `name=` or `icon=` in an EntityDescription instead of
-  `translation_key`; omit `state_class` on a numeric measurement; call the API client from an entity property; set
-  `_attr_unique_id` or `_attr_device_info` in a platform entity; or put two entity classes in one file.
+  Add or change an entity platform or entity in a Home Assistant custom integration: sensor, switch, button, number,
+  select, climate, light and the rest. Use when asked to "add a sensor", "add an entity", "add a platform", "make this
+  entity diagnostic", or before hardcoding `name=` or `icon=`, omitting `state_class`, or calling the API client from
+  an entity.
 ---
 
 # Add or change an entity platform

@@ -1,15 +1,10 @@
 ---
 name: haci-translations
 description: >-
-  Add or fix user-facing strings for a Home Assistant custom integration — translations/en.json and other languages,
-  icons.json, entity names and states, config flow labels and errors, service action descriptions, exception messages,
-  and repair issue text. Use when asked to "update translations", "add a translation key", "translate", "fix the
-  entity name", "add strings for the new sensor/action/option", "add icons", or when hassfest reports a missing or
-  unused translation key. Covers the key structure, which keys each feature needs, placeholders, the icons.json
-  contract, and which language files to touch. SYMPTOMS — load this if you are about to: write user-facing English
-  into Python; use display text as a state or option value; edit a language file other than `en.json` unasked; add an
-  entity without its `entity.<platform>.<key>.name` key; skip `data_description` on a config flow field; or set
-  `icon=` instead of using `icons.json`.
+  Add or fix user-facing strings of a Home Assistant custom integration: en.json and other languages, icons.json,
+  entity names and states, config flow labels, action and exception text. Use when asked to "update translations",
+  "add a translation key", "add icons", when hassfest reports a missing key, or before writing user-facing English
+  into Python.
 ---
 
 # Translations and icons

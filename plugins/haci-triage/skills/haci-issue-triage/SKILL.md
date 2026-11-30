@@ -1,15 +1,9 @@
 ---
 name: haci-issue-triage
 description: >-
-  Work through a backlog of GitHub issues on this repository — categorize, then walk bugs and feature requests one at a
-  time, fixing approved ones on a branch through a pull request instead of committing straight to main. Use when asked
-  to "triage my issues", "go through the issue backlog", "work through the issues", "let's triage", or invoked via the
-  `haci-issues` skill. This is opt-in tooling for backlog work, not a replacement for the normal ad-hoc flow in
-  AGENTS.md — a single "fix this bug" request in conversation still goes through that flow, not this one. SYMPTOMS —
-  load this if you are about to: fix several issues in a row by committing each straight to main with nobody reviewing
-  between commits; dump the whole backlog in one message instead of walking it one issue at a time; merge a pull request
-  this flow opened without either explicit confirmation or an explicit full-autonomy invocation; bump a version by hand;
-  or skip the breaking-changes warn-first check on an issue fix that needs it.
+  Work through a GitHub issue backlog one issue at a time, fixing approved ones on a branch through a pull request,
+  with a confirmation before every merge. Use when asked to "triage my issues", "go through the issue backlog", "let's
+  triage", or invoked via haci-issues. A single "fix this bug" request takes the normal flow instead.
 ---
 
 # Issue triage and branch/PR-based fixing

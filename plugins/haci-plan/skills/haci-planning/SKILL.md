@@ -1,14 +1,9 @@
 ---
 name: haci-planning
 description: >-
-  Plan a large change to this Home Assistant custom integration before writing code, or record an architectural
-  decision. Use when asked to "create a plan", "plan this feature", "how should we approach", "propose an architecture",
-  "write an ADR", "document this decision", "record a decision", "supersede a decision", "should we use library X or
-  write our own client", or whenever a change would touch more than about ten files or alter the integration's
-  structure. Covers when a plan is mandatory, the phased plan format, where plans live, and when a decision is worth
-  recording. SYMPTOMS — load this if you are about to: start a refactor spanning more than ten files without
-  confirmation; write a plan whose phases name no files; write one in prose nobody will finish reading; create a
-  planning markdown file in a tracked directory; or make a hard-to-reverse architectural choice without recording why.
+  Plan a large change to a Home Assistant custom integration before writing code, or record an architectural decision.
+  Use when asked to "create a plan", "plan this feature", "propose an architecture", "write an ADR", "record a
+  decision", "library or own client", or when a change touches more than about ten files or alters the structure.
 ---
 
 # Plan changes and record decisions

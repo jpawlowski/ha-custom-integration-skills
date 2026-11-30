@@ -1,16 +1,10 @@
 ---
 name: haci-breaking-changes
 description: >-
-  Handle any change to a Home Assistant custom integration that could break existing installations — unique IDs and
-  entity IDs, config entry data, config options, service actions, state values, units, device classes, or removing
-  entities and devices; and why raising the minimum Home Assistant version is not one. Use when asked to "rename",
-  "clean up the unique IDs", "remove this option", "change the state format", "add a repair issue", or
-  whenever a planned change would invalidate an existing install. Covers the warn-first policy, unique ID and config
-  entry migration, repair issues, deprecation periods, how the bar differs before 1.0.0, and documenting the change.
-  SYMPTOMS — load this if you are about to: rename an `EntityDescription.key`, unique ID, or entity ID; remove a
-  config option because it looks unused; change a unit, device class, or state class; treat a prior approval as
-  standing permission; write a migration or bump `VERSION` before 1.0.0; or fold a breaking change into an unrelated
-  commit.
+  Handle a change that could break existing installs of a Home Assistant custom integration: unique and entity IDs,
+  config entry data, options, actions, states, units, device classes, removals; repair issues and migrations. Use when
+  asked to "rename", "remove this option", "change the state format", "add a repair issue", or before changing
+  anything installs depend on.
 ---
 
 # Breaking changes

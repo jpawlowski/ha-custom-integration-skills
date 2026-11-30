@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "haci-grill",
-      "version": "21218a659ab629bb",
+      "version": "693e10b62f209491",
       "files": [
         "SKILL.md",
         "references/question-bank.md"
@@ -10,7 +10,7 @@
     },
     {
       "name": "haci-planning",
-      "version": "dab73164b6704df9",
+      "version": "a9fc0bb96ec634d9",
       "files": [
         "SKILL.md"
       ]
