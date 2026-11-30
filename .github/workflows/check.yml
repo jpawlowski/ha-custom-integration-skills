@@ -4,11 +4,28 @@ on:
   push:
     branches: [main, develop]
   pull_request:
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
 
 jobs:
+  base:
+    name: Pull request base
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [[ $BASE == main && ($HEAD != develop || $HEAD_REPO != "$GITHUB_REPOSITORY") ]]; then
+            echo "::error::Pull requests target develop; main takes only the release from develop. Change the base" \
+              "with Edit next to the title, or gh pr edit <number> --base develop."
+            exit 1
+          fi
+
   check:
     runs-on: ubuntu-latest
     steps:
