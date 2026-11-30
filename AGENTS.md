@@ -41,7 +41,8 @@ after cloning), which also refuses a dirty worktree and any ref other than the c
 
 `main` is what is released; `develop` is where work lands. Pull requests target `develop` (`gh pr create --base
 develop`) and are squash-merged; `main` takes only the pull request from `develop`, merged with a merge commit, so
-the two never diverge. A marketplace entry without a ref installs `main`.
+`main` never needs merging back into `develop`. A marketplace entry without a ref installs `main`, and from 1.0.0 on
+the major tag moves; `v0` never did, since every 0.x release could break.
 
 One version for every plugin, in both manifests of each, bumped together; the tag is `vX.Y.Z`, and the major tag `vX`
 moves with every release, so a project that pins `v1` gets every 1.x release. A release that changes what a skill
