@@ -29,27 +29,15 @@ Home Assistant's own manifest requirements plus the fields the Marketplace requi
 
 ## Field Reference
 
-**Core fields:**
+`domain`, `name`, `documentation`, `codeowners`, `config_flow`, `iot_class` and `requirements` are what their names
+say; the [manifest reference](https://contributors.home-assistant.io/core/integrations/manifest/) has the types.
+`issue_tracker` is a link to the repository's issues and the catalog requires it. The fields that carry a consequence:
 
-- `domain` - Integration identifier (matches directory name)
-- `name` - Display name in Home Assistant
 - `version` - Required: the Marketplace refuses to install without it, and it must equal the release tag. Any version
   AwesomeVersion recognises works (SemVer, CalVer).
-- `documentation` - Link to documentation
-- `issue_tracker` - Link to GitHub issues (required for the catalog)
-- `codeowners` - GitHub usernames for notifications
-
-**Integration behavior:**
-
-- `config_flow` - Boolean, true if integration has UI config
 - `integration_type` - One of: `device`, `hub`, `service`, `helper`. `virtual` can only be provided by Home Assistant
   Core, and `entity`, `hardware` and `system` are not for a custom integration. Unset defaults to `hub` — set it
   explicitly.
-- `iot_class` - Connectivity type (see below)
-- `requirements` - Python package dependencies
-
-**Optional fields:**
-
 - `dependencies` - Integrations loaded before setup. This guarantees the integration is **loaded**, not that its
   config entries are set up. A custom integration may list both built-in and other custom integrations here.
 - `after_dependencies` - Load after these integrations, without requiring them

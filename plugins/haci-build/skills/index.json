@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "haci-config-flow",
-      "version": "9c8e1529ff0e2fb8",
+      "version": "7d1cd8d09937e0f1",
       "files": [
         "SKILL.md",
         "references/discovery-matchers.md",
@@ -38,7 +38,7 @@
     },
     {
       "name": "haci-service-action",
-      "version": "2a2abfacd82c64fd",
+      "version": "b087959719994a79",
       "files": [
         "SKILL.md",
         "references/rules.md",

@@ -14,6 +14,12 @@ It is HACS brought into Core: same catalog ([hacs/default](https://github.com/ha
 2026.11 blocks the HACS custom integration. With 2026.11 as the minimum in `hacs.json`, every user of the repository
 installs and updates through the Marketplace.
 
+**This is the only route for a new integration.** Home Assistant Core stopped accepting new integrations in
+December 2026 and now curates the ones it ships itself, so publishing here is the destination rather than a step
+towards a Core pull request. Nothing in the gate chain below judges the integration's quality — the catalog checks
+that a repository is installable. The bar beyond that is the project's own
+(`haci-quality-review`).
+
 **The project wins.** Its `AGENTS.md` (or `CLAUDE.md`, `CONTRIBUTING.md`) may name its validation workflow, how it
 cuts releases and builds the release asset, its README conventions and a scratch directory for drafts; use those.
 Where it names none, the defaults below apply.
