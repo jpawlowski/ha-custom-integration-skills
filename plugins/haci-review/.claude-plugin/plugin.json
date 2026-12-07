@@ -1,6 +1,6 @@
 {
   "name": "haci-review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Review a branch before it is pushed: simplify, rerun the gates, then a reviewer that did not write it.",
   "author": {
     "name": "Julian Pawlowski",

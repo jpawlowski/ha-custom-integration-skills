@@ -42,6 +42,8 @@ for adding, changing or removing an action, and the `services.yaml` half of the 
 
 Use `probatio` with `homeassistant.helpers.config_validation` for parameter validation. Home Assistant validates with
 `probatio`, and service registration is typed against `probatio.Schema` — a `voluptuous` schema fails type checking.
+`deprecations.md` of `haci-modern-apis` carries the release that replaced `voluptuous`, for a project still on an
+older Home Assistant.
 
 ```python
 import probatio

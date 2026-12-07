@@ -1,87 +1,58 @@
-# Integration Quality Scale — full rule list
+# Integration Quality Scale — the rule list, and where it differs here
 
-The authoritative list is `script/hassfest/quality_scale.py` in `home-assistant/core`, and each rule has its own page at
-`https://contributors.home-assistant.io/core/quality-scale/<rule-id>/`. Tiers are cumulative: Silver requires
-all of Bronze, Gold all of Silver, Platinum all of Gold.
+The authoritative list is `script/hassfest/quality_scale.py` in `home-assistant/core`, and every rule has its own page
+at `https://contributors.home-assistant.io/core/quality-scale/<rule-id>/` — fetch that page for the rule you are
+judging rather than working from a paraphrase. The index of all of them, with the current count per tier, is
+[the rules page](https://contributors.home-assistant.io/core/quality-scale/rules/). Tiers are cumulative: Silver
+requires all of Bronze, Gold all of Silver, Platinum all of Gold.
 
-For a **custom** integration the `quality_scale` key in `manifest.json` is optional and is not shown in the Home
-Assistant UI: Home Assistant reports every custom integration's tier as `custom`, whatever the manifest says, and the
-scale has no tiers for custom integrations. A claimed tier is a self-assessment that documents the intended bar; the
-project's `AGENTS.md` may name the one it targets.
+**The scale has no tiers for custom integrations.** The `quality_scale` key in `manifest.json` is optional and is not
+shown in the Home Assistant UI: Home Assistant reports every custom integration's tier as `custom`, whatever the
+manifest says. A claimed tier is therefore a self-assessment that documents the bar the project set itself, never
+something Home Assistant or the Marketplace checks. The project's `AGENTS.md` may name the tier it targets; that
+target is the one to audit against.
 
-## Bronze (20 rules)
+## The rules, per tier
 
-| Rule                             | What it requires                                                                                                                                                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `action-setup`                   | Actions are registered in `async_setup()`; each handler resolves its config entry from the call and raises `ServiceValidationError` when it is not loaded                                                    |
-| `appropriate-polling`            | The developer picks an interval that fits the data for most users — coordinator `update_interval`, or `SCAN_INTERVAL` in the platform when `_attr_should_poll`. Never a config field                         |
-| `brands`                         | Icon and logo ship in `custom_components/<domain>/brand/`                                                                                                                                                    |
-| `common-modules`                 | The coordinator and the base entity live in the expected place. Upstream says `coordinator.py` and `entity.py`; a `coordinator/` and an `entity/` package are an accepted equivalent in a custom integration |
-| `config-flow`                    | Setup happens through the UI; every field has a `data_description`; everything needed to connect is in `ConfigEntry.data` and everything else in `ConfigEntry.options`                                       |
-| `config-flow-test-coverage`      | The config flow has full test coverage, including every abort and error path                                                                                                                                 |
-| `dependency-transparency`        | Four separate checks: source under an OSI-approved licence, published on PyPI, built and published by a public CI pipeline, and every PyPI version matches a tagged release in a public repository           |
-| `docs-actions`                   | Every service action is documented                                                                                                                                                                           |
-| `docs-conditions`                | Every condition the integration provides is documented                                                                                                                                                       |
-| `docs-high-level-description`    | The docs open with what the device/service is and what the integration does                                                                                                                                  |
-| `docs-installation-instructions` | The docs explain how to install and set it up                                                                                                                                                                |
-| `docs-removal-instructions`      | The docs explain how to remove it cleanly                                                                                                                                                                    |
-| `docs-triggers`                  | Every trigger the integration provides is documented                                                                                                                                                         |
-| `entity-event-setup`             | Event subscriptions happen in `async_added_to_hass()` and are released on removal                                                                                                                            |
-| `entity-unique-id`               | Every entity has a stable unique ID                                                                                                                                                                          |
-| `has-entity-name`                | Entities set `_attr_has_entity_name = True`. Required for new integrations; leaving it unset is legacy naming, not a style choice                                                                            |
-| `runtime-data`                   | State is stored in `ConfigEntry.runtime_data`, typed via a `ConfigEntry[...]` alias                                                                                                                          |
-| `test-before-configure`          | The config flow verifies the connection before creating the entry                                                                                                                                            |
-| `test-before-setup`              | Setup checks reachability and raises `ConfigEntryNotReady` / `ConfigEntryAuthFailed`                                                                                                                         |
-| `unique-config-entry`            | Duplicate entries for the same device/account are prevented                                                                                                                                                  |
+Walk these ids. Below, only the rules whose answer differs for a custom integration, or that carry a trap, are spelled
+out; for every other id the upstream rule page is the description.
 
-## Silver (10 rules)
+**Bronze** — `action-setup`, `appropriate-polling`, `brands`, `common-modules`, `config-flow`,
+`config-flow-test-coverage`, `dependency-transparency`, `docs-actions`, `docs-conditions`,
+`docs-high-level-description`, `docs-installation-instructions`, `docs-removal-instructions`, `docs-triggers`,
+`entity-event-setup`, `entity-unique-id`, `has-entity-name`, `runtime-data`, `test-before-configure`,
+`test-before-setup`, `unique-config-entry`
 
-| Rule                            | What it requires                                                                                                                                                                        |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `action-exceptions`             | Actions raise `ServiceValidationError` / `HomeAssistantError`, never fail silently                                                                                                      |
-| `config-entry-unloading`        | The entry unloads cleanly and releases every resource and subscription                                                                                                                  |
-| `docs-configuration-parameters` | All options-flow parameters are documented                                                                                                                                              |
-| `docs-installation-parameters`  | All setup parameters are documented                                                                                                                                                     |
-| `entity-unavailable`            | Entities report unavailable when the fetch fails. A fetch that succeeded but lacks one value is `unknown`, not unavailable                                                              |
-| `integration-owner`             | `manifest.json` names at least one codeowner                                                                                                                                            |
-| `log-when-unavailable`          | Logged once at **`info`** level on the way down and once on recovery, never per poll. With a coordinator this is automatic; without one it needs an explicit `_unavailable_logged` flag |
-| `parallel-updates`              | Every platform declares `PARALLEL_UPDATES`                                                                                                                                              |
-| `reauthentication-flow`         | Expired credentials trigger a reauth flow instead of a broken entry                                                                                                                     |
-| `test-coverage`                 | Above 95% test coverage in **every** module, not just in total                                                                                                                          |
+**Silver** — `action-exceptions`, `config-entry-unloading`, `docs-configuration-parameters`,
+`docs-installation-parameters`, `entity-unavailable`, `integration-owner`, `log-when-unavailable`,
+`parallel-updates`, `reauthentication-flow`, `test-coverage`
 
-## Gold (21 rules)
+**Gold** — `devices`, `diagnostics`, `discovery`, `discovery-update-info`, `docs-data-update`, `docs-examples`,
+`docs-known-limitations`, `docs-supported-devices`, `docs-supported-functions`, `docs-troubleshooting`,
+`docs-use-cases`, `dynamic-devices`, `entity-category`, `entity-device-class`, `entity-disabled-by-default`,
+`entity-translations`, `exception-translations`, `icon-translations`, `reconfiguration-flow`, `repair-issues`,
+`stale-devices`
 
-| Rule                         | What it requires                                                                                                                                                                                                                                                                                                                                                    |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `devices`                    | Entities are grouped onto devices with meaningful device info                                                                                                                                                                                                                                                                                                       |
-| `diagnostics`                | Diagnostics are implemented and sensitive values are redacted                                                                                                                                                                                                                                                                                                       |
-| `discovery`                  | The device/service is discovered automatically where the protocol allows                                                                                                                                                                                                                                                                                            |
-| `discovery-update-info`      | Discovery updates network information (e.g. a changed IP) on the existing entry                                                                                                                                                                                                                                                                                     |
-| `docs-data-update`           | The docs explain how data is fetched (poll vs. push, interval)                                                                                                                                                                                                                                                                                                      |
-| `docs-examples`              | The docs contain automation examples                                                                                                                                                                                                                                                                                                                                |
-| `docs-known-limitations`     | Known limitations are documented                                                                                                                                                                                                                                                                                                                                    |
-| `docs-supported-devices`     | Supported devices/models are listed                                                                                                                                                                                                                                                                                                                                 |
-| `docs-supported-functions`   | Supported functionality is described                                                                                                                                                                                                                                                                                                                                |
-| `docs-troubleshooting`       | Common problems and fixes are documented                                                                                                                                                                                                                                                                                                                            |
-| `docs-use-cases`             | Typical use cases are described                                                                                                                                                                                                                                                                                                                                     |
-| `dynamic-devices`            | A listener diffs `set(coordinator.data)` against a `known_devices` set and adds the new ones — not a one-off filter at setup. With `stale-devices` too, drop a removed device from `known_devices`, or it never comes back                                                                                                                                          |
-| `entity-category`            | Diagnostic and configuration entities set `EntityCategory`                                                                                                                                                                                                                                                                                                          |
-| `entity-device-class`        | Entities set a `device_class` where one applies                                                                                                                                                                                                                                                                                                                     |
-| `entity-disabled-by-default` | Noisy or rarely used entities are disabled by default                                                                                                                                                                                                                                                                                                               |
-| `entity-translations`        | Entity names come from `translation_key`. Exceptions: `name=None` for the device's main feature; a device-class name on `binary_sensor`, `button`, `event`, `infrared`, `number`, `sensor` or `update` (never an `enum` sensor); and `name=` for proper nouns, model names or names the device supplies                                                             |
-| `exception-translations`     | Raised exceptions use `translation_domain` + `translation_key`                                                                                                                                                                                                                                                                                                      |
-| `icon-translations`          | Icons come from `icons.json`, not `EntityDescription(icon=...)`. Do **not** override an icon the device class already gives — a PM2.5 sensor needs none                                                                                                                                                                                                             |
-| `reconfiguration-flow`       | Users can change settings without deleting and re-adding the entry                                                                                                                                                                                                                                                                                                  |
-| `repair-issues`              | Actionable problems raise repair issues, and resolved ones are deleted. Do not raise one for something the user cannot fix themselves                                                                                                                                                                                                                               |
-| `stale-devices`              | Devices that disappear upstream are removed: `async_get_device_by_identifier((DOMAIN, id), entry.entry_id)`, then `async_remove_device(device.id)`. Also compare with `dr.async_entries_for_config_entry` at load — the in-memory set misses devices removed while HA was stopped. Without a full device list, implement `async_remove_config_entry_device` instead |
+**Platinum** — `async-dependency`, `inject-websession`, `strict-typing`
 
-## Platinum (3 rules)
+## Where this differs from the upstream wording
 
-| Rule                | What it requires                                                                                                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `async-dependency`  | The library is fully async — no executor jobs wrapping sync calls                                                                                                                                 |
-| `inject-websession` | Home Assistant's shared `aiohttp`/`httpx` session is injected. Exception: when cookies must not be shared, create an isolated one with `async_create_clientsession` / `create_async_httpx_client` |
-| `strict-typing`     | Full type coverage, and any external dependency ships `py.typed`                                                                                                                                  |
+| Rule                      | What it takes here                                                                                                                                                                                 |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `appropriate-polling`     | An interval that fits the data for most users — coordinator `update_interval`, or `SCAN_INTERVAL` in the platform when `_attr_should_poll`. **Never a config field**                                |
+| `brands`                  | Icon and logo ship in `custom_components/<domain>/brand/`, not in the brands repository Core integrations use                                                                                      |
+| `common-modules`          | Upstream says `coordinator.py` and `entity.py`; a `coordinator/` and an `entity/` package are an accepted equivalent in a custom integration                                                       |
+| `dependency-transparency` | Four separate checks: source under an OSI-approved licence, published on PyPI, built and published by a public CI pipeline, and every PyPI version matching a tagged commit                        |
+| `has-entity-name`         | `_attr_has_entity_name = True`. Required for new integrations; leaving it unset is legacy naming, not a style choice                                                                                |
+| `entity-unavailable`      | A fetch that succeeded but lacks one value is `unknown`, not unavailable                                                                                                                           |
+| `log-when-unavailable`    | Once at **`info`** on the way down and once on recovery, never per poll. With a coordinator this is automatic; without one it needs an explicit flag                                                |
+| `test-coverage`           | Above 95% in **every** module, not just in total                                                                                                                                                   |
+| `dynamic-devices`         | A listener diffs `set(coordinator.data)` against a `known_devices` set and adds the new ones — not a one-off filter at setup                                                                       |
+| `entity-translations`     | Names come from `translation_key`. Exceptions: `name=None` for the device's main feature, and a device-class name on the platforms that produce one                                                 |
+| `icon-translations`       | Icons come from `icons.json`, never `EntityDescription(icon=...)`. Do **not** override an icon the device class already gives                                                                       |
+| `repair-issues`           | Actionable problems raise an issue and resolved ones are deleted. Do not raise one for something the user cannot fix themselves                                                                    |
+| `stale-devices`           | Devices that disappear upstream are removed: `async_get_device_by_identifier((DOMAIN, id), entry.entry_id)`, then `async_remove_device(device.id)`                                                  |
+| `inject-websession`       | Home Assistant's shared `aiohttp`/`httpx` session is injected. Exception: when cookies must not be shared, create an isolated one with `async_create_clientsession` / `create_async_httpx_client` |
 
 ## Where the `docs-*` rules are met
 

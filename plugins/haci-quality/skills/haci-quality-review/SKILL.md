@@ -21,7 +21,9 @@ defaults below apply.
 Ask, or infer from the request:
 
 - **Full audit** of the integration, or **diff review** of the current branch?
-- Is there a target tier? Silver, ideally Gold, is the usual aim for a custom integration.
+- Is there a target tier? The scale defines none for a custom integration, so the target is whatever the project set
+  itself — its `AGENTS.md` usually names one, and Silver or Gold is the usual aim. Audit against that, not against a
+  bar nobody imposes.
 
 For a diff review: `git diff <base>...HEAD --stat`, then read the changed files in full — not just the hunks.
 
@@ -53,9 +55,10 @@ formatting, only its **remaining** output counts.
 **Upstream requirements a custom integration may deliberately not meet.** Where the project records the choice, it is
 not a finding — state it as a decision rather than silently passing over it:
 
-- Core requires all device or service communication to be wrapped in a PyPI library. A custom integration may keep its
-  client in the repository, with the consequence that the client would have to be extracted before the integration
-  could ever be submitted to Core.
+- Core requires all device or service communication to be wrapped in a PyPI library. A custom integration may keep
+  its client in the repository. Since Home Assistant Core stopped accepting new integrations in December 2026, the
+  consequence is no longer a blocked Core submission but a client nobody else can reuse and that only this
+  repository's tests exercise — a cost worth recording, not a finding.
 - Core wants the coordinator in `coordinator.py`, the base entity in `entity.py` and actions in `services.py`.
   Packages of the same name (`coordinator/`, `entity/`) are accepted equivalents.
 
@@ -68,9 +71,11 @@ not a finding — state it as a decision rather than silently passing over it:
 Walk the rules for the target tier and report each as **pass / fail / not applicable**. For every fail, name the file
 and the fix.
 
-Home Assistant reports every custom integration's tier as `custom`, whatever `quality_scale` in the manifest says, so
-the tier is a self-assessment, not something Home Assistant checks. A claimed Silver or above still needs at least one
-entry in `codeowners` (`integration-owner`).
+**The scale has no tiers for custom integrations.** Home Assistant reports every custom integration's tier as
+`custom`, whatever `quality_scale` in the manifest says, and nothing in the Marketplace gate chain reads the
+`quality_scale.yaml` file Core integrations keep. A claimed tier is a self-assessment documenting the bar the project
+set itself — which is the reason to audit at all, and the reason a finding is worth reporting even though no gate
+will catch it. A claimed Silver or above still needs at least one entry in `codeowners` (`integration-owner`).
 
 The rules most often missed:
 

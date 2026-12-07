@@ -1,6 +1,6 @@
 {
   "name": "haci-publish",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Publish a Home Assistant custom integration through HACS and the Marketplace, and keep the listing healthy.",
   "author": {
     "name": "Julian Pawlowski",
