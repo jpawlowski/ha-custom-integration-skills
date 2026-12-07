@@ -103,7 +103,8 @@ class DeprecatedOptionRepairFlow(RepairsFlow):
 ```
 
 - Home Assistant sets `self.issue_id` and `self.data` (the issue's `data`) on the flow after `async_create_fix_flow`
-  returns it — never set them yourself; setting `self.issue_id` is logged and stops working in 2027.12. Read the ID
+  returns it — never set them yourself; setting `self.issue_id` is logged and stops working in a release
+  `deprecations.md` of `haci-modern-apis` dates. Read the ID
   from `self.issue_id`, not from `user_input`. `self.handler` is the **domain**, never an entry ID.
 - A repair flow started from code takes the issue ID in `context={"issue_id": …}`, not in `data`.
 - The form mechanics are Data Entry Flow's, identical to the config flow's. What differs: `async_create_entry(data={})`

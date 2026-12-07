@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "haci-breaking-changes",
-      "version": "5239ba781f4337a1",
+      "version": "906d3ae8a9fca530",
       "files": [
         "SKILL.md",
         "references/recipes.md",
@@ -20,7 +20,7 @@
     },
     {
       "name": "haci-quality-review",
-      "version": "39f919254358afcc",
+      "version": "0206d67f61a7daa9",
       "files": [
         "SKILL.md",
         "references/core-lint-checks.md",

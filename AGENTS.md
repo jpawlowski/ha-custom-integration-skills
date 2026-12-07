@@ -32,6 +32,22 @@ after cloning), which also refuses a dirty worktree and any ref other than the c
   several kinds), which projects copy into their path-scoped instructions. It holds
   rules only, no procedure; its frontmatter is a `name` and a `description` and nothing else, and it has no relative
   link, because it is read outside the plugin. `script/check` enforces the format.
+- **The installed source decides, then the current documentation, then this text.** The Home Assistant in the
+  project's virtualenv is the version the integration is developed against; the documentation follows Core's
+  development branch and can describe an API that has not shipped yet; a skill's own table is a lead. Write rules that
+  survive that ordering — never one that tells an agent to trust this text over what it can import. `haci-modern-apis`
+  holds the procedure for checking, including how to fetch an area of the documentation as Markdown; name it rather
+  than restating it.
+- **State what upstream cannot, and point for the rest.** A skill earns its lines with what the documentation
+  structurally does not carry: which rules matter most here and which may be deferred, the trap, what a decision costs
+  later, which of two documented approaches fits, and what older integrations do that must not be copied. An
+  enumeration the upstream reference already gives — every member of a platform class, every field of a file format —
+  is kept only where a custom integration's answer differs from it. Keep the identifiers an agent needs to walk a
+  checklist; drop the prose that restates the page behind them.
+- **A removal date lives in exactly one file.** An arrival version is durable — "available from 2026.12" never becomes
+  false. A removal date is not: it moves, gets extended, and eventually passes. So removal dates belong in
+  `deprecations.md` of `haci-modern-apis`, which names the Home Assistant release it was checked against; every other
+  skill states the fact and says that file dates it. Re-check and re-stamp that file after each Home Assistant release.
 - **A description is at most 450 characters** — what the skill covers, the phrases that should load it, and the one
   mistake it most prevents. Claude Code lists every skill's description within a budget of about 1% of the context
   window and drops the descriptions of the least-used skills first. A skill only the developer invokes is exempt.
