@@ -15,7 +15,7 @@
     },
     {
       "name": "haci-coordinator-debug",
-      "version": "c72dfd7972d32e93",
+      "version": "da7589becf360ea2",
       "files": [
         "SKILL.md",
         "references/async-rules.md",
