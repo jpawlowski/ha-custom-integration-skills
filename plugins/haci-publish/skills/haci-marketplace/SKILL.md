@@ -71,8 +71,9 @@ curl -s https://data-v2.hacs.xyz/integration/data.json | jq -r '.[] | select(.do
 ## 2. `hacs.json` — when to touch it
 
 The Marketplace reads `hacs.json` from the root **for every version it installs**, so a key applies per release. An
-integration needs `name`, `homeassistant` and `hacs`, plus `zip_release`, `filename` and `hide_default_branch` when it
-ships a ZIP asset; most integrations never need more. Full key table: [`references/checks.md`](references/checks.md).
+integration needs `name` and `homeassistant`, plus `hacs` while that minimum is below 2026.11, plus `zip_release`,
+`filename` and `hide_default_branch` when it ships a ZIP asset; most integrations never need more. Full key table:
+[`references/checks.md`](references/checks.md).
 
 - **`homeassistant`** — the minimum version for _this_ release. The Marketplace does not offer the release to an
   older Home Assistant and shows those users earlier versions instead. Raise it in the release whose code first needs
@@ -92,7 +93,8 @@ ships a ZIP asset; most integrations never need more. Full key table: [`referenc
   and attaches it. Create the release as a draft and publish it only after the asset is attached, so no published
   release ever lacks it. Removing the keys breaks installs. The file name lives only in `hacs.json`; the pipeline
   reads it from there rather than repeating it.
-- **`hacs`** — the minimum HACS version. The Marketplace reads it but never compares it; HACS still does, so keep it.
+- **`hacs`** — the minimum HACS version, compared only by HACS before Home Assistant 2026.11. From a 2026.11 minimum,
+  add none; an existing one has no effect and may go.
 - **`hide_default_branch`** — ✅ set, and keep it while `zip_release` is set. With `zip_release` every install
   fetches the release asset, even for the default branch — `releases/download/main/<filename>`, which never exists —
   so offering the branch offers a version that cannot install (`_async_download_version` in the Marketplace). The
