@@ -15,6 +15,8 @@ repository, whatever template or layout it started from. Short form: **haci** (H
 
 `script/check` verifies that these agree; CI runs it, and so does `script/push-gate` as git's pre-push hook (`prek install`
 after cloning), which also refuses a dirty worktree and any ref other than the checked-out HEAD or a tag on it.
+Install that hook with a prek installed for your user (`uv tool install prek`): every worktree shares the hook, and it
+records the path of the prek that installed it, so one from a temporary virtualenv disappears under it.
 
 ## Rules for skills here
 
