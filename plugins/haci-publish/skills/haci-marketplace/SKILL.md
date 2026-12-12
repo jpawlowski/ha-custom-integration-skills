@@ -153,9 +153,9 @@ the pull request — it gets closed.
 
 ## 6. The README is read in two places
 
-GitHub shows the whole `README.md`. The Marketplace shows it on the repository page too, which already has an install
-button, so install instructions, install badges and contributor setup are noise there. Put what is only for GitHub
-between two markers; GitHub does not render HTML comments, so it reads as before:
+GitHub shows the whole `README.md`. The Marketplace shows it on the repository page too, which already names the
+repository and has an install button. Put what is noise there between two markers; GitHub does not render HTML
+comments, so it reads as before:
 
 ```markdown
 <!-- ha-marketplace:exclude-start -->
@@ -170,8 +170,12 @@ between two markers; GitHub does not render HTML comments, so it reads as before
 - A marker inside a code block or inline code is text, so a README can show them as an example.
 - The Marketplace leaves marked sections out from Home Assistant 2026.12; older versions show the whole README, so
   the markers can go in now.
-- Typical candidates: a development-environment blurb, the install badge with its fallbacks, the contributing
-  section. Keep the setup steps, entities, options and troubleshooting visible: users read those before installing.
+- By default, leave out: the H1 and header logo, an intro paragraph that repeats the repository description, the whole
+  Quick Start section (or the install section under another name), the author line, the install badge with its
+  fallbacks, a development-environment blurb and the contributing section.
+- Keep visible: AI and affiliation notices, entities, options, troubleshooting and documentation links.
+- Repeat a prerequisite that only a left-out section names, such as an access token or required hardware, in a visible
+  one.
 - Excluded text must not be referred to from visible text ("see the section above").
 - A start without its end hides the rest of the README in the Marketplace, and GitHub shows neither marker — a test
   that the markers pair up is cheap insurance.
